@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code 同好会 — Welcome</title>
+<style>
+/* =========================
+   Claude Code 同好会 / Welcome (Light)
+   ========================= */
+
+:root {
+  --bg: #faf6f1;
+  --bg-soft: #fffbf5;
+  --bg-card: #ffffff;
+  --ink: #2a2520;
+  --ink-mid: #5a5048;
+  --ink-dim: #8a7f74;
+  --ink-faint: #c4b8a8;
+  --accent: #d97757;       /* Claude warm orange */
+  --accent-soft: #f0a37a;
+  --accent-deep: #b85a3e;
+  --gold: #c9a14a;
+  --green: #6b9e4a;
+  --line: #e8ddd0;
+  --line-soft: #f0e6d8;
+  --grid: rgba(217, 119, 87, 0.06);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ---------- SIDE NAV ---------- */
+.side-nav {
+  position: fixed;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 100;
+}
+.side-nav .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink-faint);
+  position: relative;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+.side-nav .dot::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-mid);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  letter-spacing: 0.1em;
+}
+.side-nav .dot:hover::before,
+.side-nav .dot.active::before { opacity: 1; }
+.side-nav .dot.active {
+  background: var(--accent);
+  width: 12px;
+  height: 12px;
+  box-shadow: 0 0 12px rgba(217, 119, 87, 0.5);
+}
+
+/* ---------- SLIDE BASE ---------- */
+.slide {
+  min-height: 100vh;
+  padding: 80px 100px;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 48px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.25em;
+}
+.section-num {
+  color: var(--accent);
+  font-weight: 700;
+}
+.section-line {
+  flex: 0 0 60px;
+  height: 1px;
+  background: var(--line);
+}
+.section-label {
+  color: var(--ink-mid);
+  font-weight: 500;
+}
+
+.slide-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 58px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 40px;
+  color: var(--ink);
+}
+
+/* ---------- HERO ---------- */
+.hero {
+  background:
+    radial-gradient(ellipse at top right, rgba(240, 163, 122, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom left, rgba(201, 161, 74, 0.12) 0%, transparent 50%),
+    var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+}
+
+.prompt-line {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  color: var(--ink-mid);
+  margin-bottom: 40px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.prompt { color: var(--accent); font-weight: 700; }
+.cmd { color: var(--ink); font-weight: 500; }
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 18px;
+  background: var(--accent);
+  margin-left: 4px;
+  animation: blink 1.1s steps(2) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.title-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(64px, 9vw, 128px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  margin-bottom: 32px;
+  color: var(--ink);
+}
+.amp {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 400;
+  font-size: 0.7em;
+  vertical-align: 0.1em;
+  padding: 0 0.15em;
+}
+
+.subtitle {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink-mid);
+  letter-spacing: 0.1em;
+  margin-bottom: 60px;
+}
+
+/* HERO BADGE - just launched / recruiting */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent-deep);
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 16px rgba(217, 119, 87, 0.15);
+}
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(217, 119, 87, 0.6);
+  animation: badge-pulse 1.8s infinite;
+}
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 87, 0.6); }
+  50% { box-shadow: 0 0 0 8px rgba(217, 119, 87, 0); }
+}
+.badge-text {
+  color: var(--accent-deep);
+}
+
+/* RECRUIT IDEAS BANNER */
+.recruit-banner {
+  margin-top: 48px;
+  padding: 40px 44px;
+  background:
+    linear-gradient(135deg, rgba(240, 163, 122, 0.18) 0%, rgba(201, 161, 74, 0.1) 100%);
+  border: 2px dashed var(--accent);
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+}
+.recruit-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--bg-card);
+  background: var(--accent);
+  letter-spacing: 0.25em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+.recruit-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- WHY ---------- */
+.why {
+  background:
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+}
+.why-content {
+  max-width: 900px;
+}
+.why-intro {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--ink-mid);
+  letter-spacing: 0.15em;
+  margin-bottom: 48px;
+}
+.why-main {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(48px, 6.5vw, 92px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  margin-bottom: 48px;
+  color: var(--ink);
+}
+.highlight {
+  color: var(--accent-deep);
+}
+.highlight-strong {
+  background: linear-gradient(120deg, var(--accent) 0%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+  display: inline-block;
+}
+.highlight-strong::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 4px;
+  opacity: 0.5;
+}
+.why-tail {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 18px;
+  color: var(--ink-mid);
+  letter-spacing: 0.05em;
+  font-style: italic;
+}
+
+/* ---------- ACTIVITY ---------- */
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.act-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  padding: 36px 30px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(42, 37, 32, 0.04);
+}
+.act-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.4s ease;
+}
+.act-card:hover::before { transform: scaleY(1); }
+.act-card:hover {
+  border-color: var(--accent-soft);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(217, 119, 87, 0.12);
+}
+.act-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  margin-bottom: 20px;
+}
+.act-card h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+.act-desc {
+  font-size: 15px;
+  color: var(--ink-mid);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+.act-example {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-deep);
+  padding: 12px;
+  background: rgba(217, 119, 87, 0.06);
+  border-left: 2px solid var(--accent);
+  letter-spacing: 0.02em;
+}
+.activity-note {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--accent-deep);
+  letter-spacing: 0.05em;
+}
+
+/* ---------- CHANNEL ---------- */
+.channel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 900px;
+}
+.ch-item {
+  display: grid;
+  grid-template-columns: 40px 240px 40px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  font-family: 'Noto Sans JP', sans-serif;
+  box-shadow: 0 1px 2px rgba(42, 37, 32, 0.04);
+}
+.ch-item:hover {
+  border-color: var(--accent-soft);
+  background: var(--bg-soft);
+  transform: translateX(8px);
+  box-shadow: 0 4px 16px rgba(217, 119, 87, 0.1);
+}
+.ch-hash {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  color: var(--accent);
+  font-weight: 700;
+}
+.ch-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ch-arrow {
+  color: var(--ink-faint);
+  font-family: 'JetBrains Mono', monospace;
+}
+.ch-desc {
+  font-size: 15px;
+  color: var(--ink-mid);
+}
+
+/* ---------- CRITERIA ---------- */
+.criteria-intro {
+  font-size: 18px;
+  color: var(--ink-mid);
+  margin-bottom: 48px;
+  letter-spacing: 0.03em;
+}
+.criteria-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 900px;
+}
+.cri-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 32px;
+  padding: 32px;
+  background: var(--bg-card);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(42, 37, 32, 0.04);
+}
+.cri-num {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 64px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+}
+.cri-body h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--ink);
+}
+.cri-body p {
+  font-size: 15px;
+  color: var(--ink-mid);
+  line-height: 1.8;
+}
+
+/* ---------- FLOW ---------- */
+.flow-steps {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  margin-top: 16px;
+}
+.flow-step {
+  flex: 1;
+  padding: 28px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 2px rgba(42, 37, 32, 0.04);
+}
+.flow-step.accept {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(240, 163, 122, 0.18) 0%, rgba(201, 161, 74, 0.08) 100%);
+  box-shadow: 0 8px 24px rgba(217, 119, 87, 0.15);
+}
+.step-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+.flow-step h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.flow-step p {
+  font-size: 13px;
+  color: var(--ink-mid);
+  line-height: 1.6;
+}
+.flow-arrow {
+  display: flex;
+  align-items: center;
+  color: var(--accent);
+  font-size: 18px;
+}
+
+/* ---------- FUTURE ---------- */
+.future {
+  background:
+    radial-gradient(ellipse at bottom, rgba(240, 163, 122, 0.2) 0%, transparent 60%),
+    var(--bg);
+}
+.future-cards {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+  margin-bottom: 64px;
+}
+.fut-card {
+  flex: 1;
+  padding: 40px 32px;
+  background: var(--bg-card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 1px 2px rgba(42, 37, 32, 0.04);
+}
+.highlight-card {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, rgba(240, 163, 122, 0.18) 0%, rgba(201, 161, 74, 0.06) 100%);
+  box-shadow: 0 12px 40px rgba(217, 119, 87, 0.18);
+}
+.fut-icon {
+  font-size: 36px;
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+}
+.highlight-card .fut-icon {
+  color: var(--gold);
+}
+.fut-card h3 {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.fut-card p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-dim);
+  letter-spacing: 0.25em;
+}
+.highlight-card p {
+  color: var(--gold);
+}
+.fut-arrow {
+  display: flex;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--accent);
+  font-size: 20px;
+}
+
+.closing-line {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.7;
+  margin-bottom: 48px;
+  text-align: center;
+}
+
+.closing-prompt {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  color: var(--ink-mid);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  max-width: 500px;
+  margin: 0 auto;
+  box-shadow: 0 4px 16px rgba(217, 119, 87, 0.12);
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+  .slide { padding: 60px 60px; }
+  .activity-grid { grid-template-columns: 1fr; }
+  .flow-steps { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); justify-content: center; }
+  .future-cards { flex-direction: column; }
+  .fut-arrow { transform: rotate(90deg); justify-content: center; }
+  .ch-item { grid-template-columns: 30px 1fr; }
+  .ch-arrow, .ch-desc { display: none; }
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Noto+Serif+JP:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="side-nav">
+  <a href="#hero" class="dot" data-label="00 / Welcome"></a>
+  <a href="#why" class="dot" data-label="01 / Why"></a>
+  <a href="#activity" class="dot" data-label="02 / Activity"></a>
+  <a href="#channel" class="dot" data-label="03 / Channel"></a>
+  <a href="#criteria" class="dot" data-label="04 / Criteria"></a>
+  <a href="#flow" class="dot" data-label="05 / Flow"></a>
+  <a href="#future" class="dot" data-label="06 / Future"></a>
+</nav>
+
+<!-- HERO -->
+<section id="hero" class="slide hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="prompt-line">
+      <span class="prompt">$</span>
+      <span class="cmd">claude-code-club --init</span>
+      <span class="cursor"></span>
+    </div>
+    <h1 class="title-jp">Claude Code <span class="amp">×</span> 同好会</h1>
+    <p class="subtitle">社内で、Claude Code を 本気で 楽しむ。</p>
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span class="badge-text">JUST LAUNCHED — アイデア募集中！</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why" class="slide why">
+  <div class="slide-header">
+    <span class="section-num">01</span>
+    <span class="section-line"></span>
+    <span class="section-label">WHY WE EXIST</span>
+  </div>
+  <div class="why-content">
+    <p class="why-intro">存在意義</p>
+    <h2 class="why-main">
+      Claude Code の<br>
+      <span class="highlight">スキルを、</span><br>
+      <span class="highlight-strong">お互いに高め合う。</span>
+    </h2>
+  </div>
+</section>
+
+<!-- ACTIVITY -->
+<section id="activity" class="slide activity">
+  <div class="slide-header">
+    <span class="section-num">02</span>
+    <span class="section-line"></span>
+    <span class="section-label">WHAT WE DO</span>
+  </div>
+  <h2 class="slide-title">活動内容</h2>
+  <div class="activity-grid">
+    <div class="act-card">
+      <div class="act-num">/01</div>
+      <h3>議論会</h3>
+      <p class="act-desc">論点を1つ立てて、みんなで深掘り。</p>
+      <p class="act-example">例：「Prompt Injection をどう防ぐか？」</p>
+    </div>
+    <div class="act-card">
+      <div class="act-num">/02</div>
+      <h3>勉強会</h3>
+      <p class="act-desc">Claude Code の使い方・知見を持ち寄って共有。</p>
+      <p class="act-example">事例 / TIPS / 失敗談、なんでも。</p>
+    </div>
+    <div class="act-card">
+      <div class="act-num">/03</div>
+      <h3>おもろいシーンの共有</h3>
+      <p class="act-desc">やらかし、神回、笑える瞬間。<br>"これは…" って思ったシーンを、みんなで。</p>
+      <p class="act-example">Teams にも、勉強会にも。</p>
+    </div>
+  </div>
+  <p class="activity-note">→ チャット・対面・オンライン、形式は自由。</p>
+
+  <!-- 募集中バナー -->
+  <div class="recruit-banner">
+    <div class="recruit-badge">RECRUITING IDEAS</div>
+    <h3 class="recruit-title">活動内容、絶賛アイデア募集中。</h3>
+  </div>
+</section>
+
+<!-- CHANNEL -->
+<section id="channel" class="slide channel">
+  <div class="slide-header">
+    <span class="section-num">03</span>
+    <span class="section-line"></span>
+    <span class="section-label">COMMUNICATION</span>
+  </div>
+  <h2 class="slide-title">Teams チャンネル構成</h2>
+  <div class="channel-list">
+    <div class="ch-item">
+      <span class="ch-hash">#</span>
+      <span class="ch-name">一般</span>
+      <span class="ch-arrow">→</span>
+      <span class="ch-desc">挨拶・連絡・お知らせ</span>
+    </div>
+    <div class="ch-item">
+      <span class="ch-hash">#</span>
+      <span class="ch-name">議論会・勉強会</span>
+      <span class="ch-arrow">→</span>
+      <span class="ch-desc">開催告知、議論、まとめ、感情シーン共有</span>
+    </div>
+    <div class="ch-item">
+      <span class="ch-hash">#</span>
+      <span class="ch-name">情報共有</span>
+      <span class="ch-arrow">→</span>
+      <span class="ch-desc">記事・Tips・ツールの共有</span>
+    </div>
+    <div class="ch-item">
+      <span class="ch-hash">#</span>
+      <span class="ch-name">自由議論</span>
+      <span class="ch-arrow">→</span>
+      <span class="ch-desc">チャット上の、フリーな議論</span>
+    </div>
+  </div>
+</section>
+
+<!-- CRITERIA -->
+<section id="criteria" class="slide criteria">
+  <div class="slide-header">
+    <span class="section-num">04</span>
+    <span class="section-line"></span>
+    <span class="section-label">JOIN CRITERIA</span>
+  </div>
+  <h2 class="slide-title">参加資格</h2>
+  <p class="criteria-intro">少人数で本気でやりたいので、こんな人を求めています。</p>
+  <div class="criteria-list">
+    <div class="cri-item">
+      <div class="cri-num">①</div>
+      <div class="cri-body">
+        <h3>熱意</h3>
+        <p>「お互いに高め合う」という活動に、十分な熱意があること。</p>
+      </div>
+    </div>
+    <div class="cri-item">
+      <div class="cri-num">②</div>
+      <div class="cri-body">
+        <h3>自分なりの Claude Code 活用事例</h3>
+        <p>自分の言葉で語れる活用事例があること。<br>※ 入会時に提出していただきます（審査対象）。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow" class="slide flow">
+  <div class="slide-header">
+    <span class="section-num">05</span>
+    <span class="section-line"></span>
+    <span class="section-label">JOIN FLOW</span>
+  </div>
+  <h2 class="slide-title">入会フロー</h2>
+  <div class="flow-steps">
+    <div class="flow-step">
+      <div class="step-num">STEP 01</div>
+      <h3>カジュアルトーク</h3>
+      <p>← いま、ここ。</p>
+    </div>
+    <div class="flow-arrow">▶</div>
+    <div class="flow-step">
+      <div class="step-num">STEP 02</div>
+      <h3>活用事例の提出</h3>
+      <p>自分の Claude Code 活用事例を共有。</p>
+    </div>
+    <div class="flow-arrow">▶</div>
+    <div class="flow-step">
+      <div class="step-num">STEP 03</div>
+      <h3>審査</h3>
+      <p>①〜②の観点で審査。</p>
+    </div>
+    <div class="flow-arrow">▶</div>
+    <div class="flow-step accept">
+      <div class="step-num">STEP 04</div>
+      <h3>JOIN 🎉</h3>
+      <p>Teams に招待。</p>
+    </div>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future" class="slide future">
+  <div class="slide-header">
+    <span class="section-num">06</span>
+    <span class="section-line"></span>
+    <span class="section-label">FUTURE VISION</span>
+  </div>
+  <h2 class="slide-title">これから、目指すところ。</h2>
+  <div class="future-cards">
+    <div class="fut-card">
+      <div class="fut-icon">⌘</div>
+      <h3>スキルを<br>高め合う</h3>
+      <p>NOW</p>
+    </div>
+    <div class="fut-arrow">→</div>
+    <div class="fut-card">
+      <div class="fut-icon">▲</div>
+      <h3>メンバーで<br>PJ 実行</h3>
+      <p>NEXT</p>
+    </div>
+    <div class="fut-arrow">→</div>
+    <div class="fut-card highlight-card">
+      <div class="fut-icon">★</div>
+      <h3>ハッカソン<br>出場</h3>
+      <p>FUTURE</p>
+    </div>
+  </div>
+  <p class="closing-line">— スキルを高めるだけじゃない。<br>一緒に "作る・戦う" 仲間に、なろう。</p>
+  <div class="closing-prompt">
+    <span class="prompt">$</span>
+    <span class="cmd">join --as-a-friend</span>
+    <span class="cursor"></span>
+  </div>
+</section>
+
+<script>
+// Smooth dot navigation highlight on scroll
+const sections = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.side-nav .dot');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      dots.forEach(d => d.classList.toggle('active', d.getAttribute('href') === '#' + id));
+    }
+  });
+}, { threshold: 0.5 });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
